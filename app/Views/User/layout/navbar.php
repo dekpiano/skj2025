@@ -154,7 +154,7 @@
                                                 class="bi bi-person-check me-2"></i>ระบบครูเวร</a>
                                         <a href="https://general.skj.ac.th/Booking" target="_blank"><i
                                                 class="bi bi-building-up me-2"></i>จองอาคารสถานที่</a>
-                                        <a href="https://general.skj.ac.th/CarBooking" target="_blank"><i
+                                        <a href="https://carbooking.skj.ac.th/" target="_blank"><i
                                                 class="bi bi-car-front me-2"></i>จองยานพาหนะ</a>
                                         <a href="https://general.skj.ac.th/Repair" target="_blank"><i
                                                 class="bi bi-tools me-2"></i>แจ้งซ่อมออนไลน์</a>
@@ -408,7 +408,7 @@
                                 class="bi bi-person-check me-2"></i>ระบบครูเวร</a></li>
                     <li><a href="https://general.skj.ac.th/Booking" target="_blank"><i
                                 class="bi bi-building-up me-2"></i>จองอาคารสถานที่</a></li>
-                    <li><a href="https://general.skj.ac.th/CarBooking" target="_blank"><i
+                    <li><a href="https://carbooking.skj.ac.th/" target="_blank"><i
                                 class="bi bi-car-front me-2"></i>จองยานพาหนะ</a></li>
                     <li><a href="https://general.skj.ac.th/Repair" target="_blank"><i
                                 class="bi bi-tools me-2"></i>แจ้งซ่อมออนไลน์</a></li>
@@ -608,7 +608,7 @@ $curSeg = $uriObj->getSegment(1);
                 <div class="service-icon-circle bg-purple-grad"><i class="bi bi-building-up"></i></div>
                 <div class="service-label">จองอาคารสถานที่</div>
             </a>
-            <a href="https://general.skj.ac.th/CarBooking" target="_blank" class="service-app-card">
+            <a href="https://carbooking.skj.ac.th/" target="_blank" class="service-app-card">
                 <div class="service-icon-circle bg-amber-grad"><i class="bi bi-car-front"></i></div>
                 <div class="service-label">จองยานพาหนะ</div>
             </a>

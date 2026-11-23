@@ -901,7 +901,7 @@
                                 <a href="https://general.skj.ac.th/Booking" target="_blank"
                                     class="dropdown-item dropdown-item-skj"><i class="bi bi-building-up"></i>
                                     จองอาคารสถานที่</a>
-                                <a href="https://general.skj.ac.th/CarBooking" target="_blank"
+                                <a href="https://carbooking.skj.ac.th/" target="_blank"
                                     class="dropdown-item dropdown-item-skj"><i class="bi bi-car-front"></i>
                                     จองยานพาหนะ</a>
                                 <a href="https://general.skj.ac.th/Repair" target="_blank"
