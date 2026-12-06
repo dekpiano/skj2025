@@ -554,5 +554,11 @@
     </div>
 </div>
 
+<!-- SKJ Live Chat Widget -->
+<script src="https://chat.skj.ac.th/public/assets/js/skj-chat-widget.js?v=1.9"
+    data-chat-server="https://chat.skj.ac.th"
+    data-school-name="โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์"
+    data-primary-color="#e91e63" async></script>
+
 <!-- SKJ Cookie Consent (PDPA Compliant) System -->
 <?= view('Components/CookieConsent') ?>
