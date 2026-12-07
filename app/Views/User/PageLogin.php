@@ -113,7 +113,7 @@
 
 <div class="login-card">
     <img src="<?= base_url('uploads/logoSchool/LogoSKJ_4.png') ?>" alt="Logo" class="logo-img">
-    <h3 class="login-title">ระบบสารสนเทศ EIS</h3>
+    <h3 class="login-title">เข้าสู่ระบบสารสนเทศและหลังบ้าน</h3>
     <p class="login-subtitle">Suankularb Wittayalai (Jiraprawat) Nakhon Sawan</p>
     
     <div class="mb-4">
@@ -126,6 +126,9 @@
                 <h6 class="mb-0 fw-bold text-dark" style="font-size: 0.9rem; letter-spacing: 0.3px;">เข้าใช้งานเฉพาะกลุ่มบุคคล</h6>
             </div>
             <p class="text-secondary mb-1 small" style="font-size: 0.8rem; line-height: 1.4;">
+                <i class="bi bi-check-circle-fill text-success me-1"></i> <strong>ผู้ดูแลเว็บไซต์</strong> (Admin / Super Admin)
+            </p>
+            <p class="mb-1 text-muted" style="font-size: 0.85rem;">
                 <i class="bi bi-check-circle-fill text-success me-1"></i> <strong>ผู้บริหารสถานศึกษา</strong> (ผู้บริหาร / รักษาการ)
             </p>
             <p class="text-secondary mb-0 small" style="font-size: 0.8rem; line-height: 1.4;">

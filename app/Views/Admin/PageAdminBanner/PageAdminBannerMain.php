@@ -6,7 +6,7 @@
 
 <div class="container-xxl flex-grow-1 container-p-y">
     <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="admin-page-heading d-flex justify-content-between align-items-center mb-4">
         <h4 class="fw-bold py-3 mb-0">
             <span class="text-muted fw-light">แดชบอร์ด /</span> แบนเนอร์ประชาสัมพันธ์
         </h4>

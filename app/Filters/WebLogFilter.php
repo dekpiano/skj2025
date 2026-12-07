@@ -40,7 +40,8 @@ class WebLogFilter implements FilterInterface
             'log_user_name'  => $session->get('AdminFullname') ?? 'Guest',
             'log_ip_address' => $request->getIPAddress(),
             'log_method'     => $request->getMethod(),
-            'log_url'        => (string)$request->getUri(),
+            // Query strings can contain OAuth codes, tokens, or personal data.
+            'log_url'        => (string) $request->getUri()->setQuery('')->setFragment(''),
             'log_agent'      => $agent->getAgentString(),
             'log_session_id' => $session->session_id ?? session_id(),
         ];

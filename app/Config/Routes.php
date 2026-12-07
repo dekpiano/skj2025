@@ -41,8 +41,6 @@ $routes->set404Override();
 // route since we don't have to scan directories.
 $routes->get('/', 'User\ConHome::index');
 $routes->get('SelectSystem', 'User\ConLogin::selectSystem');
-$routes->post('/Admin/News/uploadImage', 'Admin\ConAdminNews::uploadImage');
-$routes->get('/Admin/News/uploadImage', 'Admin\ConAdminNews::uploadImage');
 $routes->get('About', 'User\ConAboutSchool::index');
 $routes->get('About/(:any)', 'User\ConAboutSchool::AboutDetail/$1');
 $routes->get('Board', 'User\ConBoard::index');
@@ -75,8 +73,10 @@ $routes->get('SkjMain/googleCallback', 'User\ConLogin::googleCallback');
 // Logout
 $routes->get('logout', 'User\ConLogin::LogoutAdmin');
 
-$routes->group('Admin', ['filter' => 'permission', 'namespace' => 'App\Controllers\Admin'], function ($routes) {
+$routes->get('Admin', static function () { return redirect()->to(base_url('Admin/Dashboard')); });
+$routes->group('Admin', ['filter' => 'permission:Admin', 'namespace' => 'App\Controllers\Admin'], function ($routes) {
     $routes->get('Dashboard', 'ConAdminDashboard::index');
+    $routes->post('News/uploadImage', 'ConAdminNews::uploadImage', ['filter' => 'permission:Admin']);
 
     //Admin News
     $routes->get('News','ConAdminNews::NewsMain', ['filter' => 'permission:Admin']);
@@ -92,7 +92,7 @@ $routes->group('Admin', ['filter' => 'permission', 'namespace' => 'App\Controlle
     $routes->match(['GET', 'POST'], 'News/ImageProxy', 'ConAdminNews::ImageProxy');
     $routes->match(['POST'], 'News/Album/Get', 'ConAdminNews::NewsAlbumGet', ['filter' => 'permission:Admin']);
     $routes->match(['POST'], 'News/Album/Delete', 'ConAdminNews::NewsAlbumDelete', ['filter' => 'permission:Admin']);
-    $routes->match(['GET', 'POST'], 'News/CleanUnusedImages', 'ConAdminNews::CleanUnusedImages', ['filter' => 'permission:Admin']);
+    $routes->post('News/CleanUnusedImages', 'ConAdminNews::CleanUnusedImages', ['filter' => 'permission:Admin']);
     $routes->match(['GET', 'POST'], 'News/SyncImagesStatus', 'ConAdminNews::SyncImagesStatus', ['filter' => 'permission:Admin']);
     $routes->match(['POST'], 'News/SyncImagesBatch', 'ConAdminNews::SyncImagesBatch', ['filter' => 'permission:Admin']);
     
@@ -122,16 +122,17 @@ $routes->group('Admin', ['filter' => 'permission', 'namespace' => 'App\Controlle
     // Admin Roles
     $routes->get('roles', 'RoleController::index', ['filter' => 'permission:Super Admin']);
     $routes->post('roles/addUser', 'RoleController::addUser', ['filter' => 'permission:Super Admin']);
-    $routes->get('roles/deleteUser/(:num)', 'RoleController::deleteUser/$1', ['filter' => 'permission:Super Admin']);
+    $routes->post('roles/deleteUser/(:num)', 'RoleController::deleteUser/$1', ['filter' => 'permission:Super Admin']);
 
     // Admin Logs
     $routes->get('Logs', 'AdminLogs::index', ['filter' => 'permission:Super Admin']);
-    $routes->get('Logs/Clean', 'AdminLogs::deleteOldLogs', ['filter' => 'permission:Super Admin']);
+    $routes->post('Logs/Clean', 'AdminLogs::deleteOldLogs', ['filter' => 'permission:Super Admin']);
     $routes->get('Logs/Export', 'AdminLogs::export', ['filter' => 'permission:Super Admin']);
 
     // Admin Settings
     $routes->get('Settings', 'ConAdminSettings::index', ['filter' => 'permission:Admin']);
     $routes->post('Settings/Update', 'ConAdminSettings::updateSetting', ['filter' => 'permission:Admin']);
+    $routes->post('Settings/FestivalSchedule', 'ConAdminSettings::saveFestivalSchedule', ['filter' => 'permission:Admin']);
     
     // Admin Settings (Festival Toggle - keeping compatibility or moving)
     $routes->post('toggleFestival', 'ConAdminSettings::toggleFestival', ['filter' => 'permission:Admin']);

@@ -1,0 +1,89 @@
+/* Shared app layout: consistent rhythm without changing page workflows. */
+:root {
+  --admin-space: clamp(1rem, 2.4vw, 2rem);
+  --admin-surface-radius: 18px;
+}
+
+.layout-page { min-width: 0; }
+.content-wrapper { min-width: 0; padding-bottom: 2rem; }
+.content-wrapper > .container-xxl {
+  width: 100%;
+  max-width: 1600px;
+  padding-left: var(--admin-space);
+  padding-right: var(--admin-space);
+  padding-top: clamp(1.25rem, 2vw, 2rem);
+}
+.content-wrapper .card {
+  min-width: 0;
+  border-radius: var(--admin-surface-radius);
+}
+.content-wrapper .card-header { gap: .75rem; }
+.content-wrapper .card-title { line-height: 1.45; }
+.content-wrapper .table-responsive { max-width: 100%; }
+.content-wrapper .table th,
+.content-wrapper .table td { vertical-align: middle; }
+.content-wrapper .btn { min-height: 40px; }
+.content-wrapper .btn-icon { min-width: 40px; }
+.content-wrapper .form-control,
+.content-wrapper .form-select { min-height: 42px; }
+.content-wrapper textarea.form-control { min-height: 100px; }
+.content-wrapper a:focus-visible,
+.content-wrapper button:focus-visible,
+.mobile-bottom-nav a:focus-visible,
+.mobile-bottom-nav button:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+}
+.quick-chips-container { gap: .625rem !important; scrollbar-width: thin; }
+.quick-chip { min-height: 42px; }
+.admin-dashboard .stat-card-luxury .card-body { padding: 1.125rem !important; }
+.admin-dashboard .stat-card-luxury .card-body > span.text-muted { font-size: .875rem !important; }
+.admin-dashboard .stat-card-luxury .badge { font-size: .75rem !important; }
+.admin-dashboard .stat-card-luxury h4 { font-size: clamp(1.4rem, 2vw, 1.8rem) !important; }
+.admin-dashboard .quick-chip { flex-shrink: 0; }
+.admin-system-shortcut { padding: .625rem; margin-bottom: .75rem; }
+.admin-system-shortcut > div { gap: .75rem; }
+.admin-system-shortcut > div > div { min-width: 0; }
+.admin-system-shortcut .avatar { flex-shrink: 0; }
+.admin-system-shortcut .btn,
+.admin-system-shortcut .badge { flex-shrink: 0; }
+.admin-system-shortcut small { display: block; line-height: 1.4; }
+.admin-school-link { padding: .25rem 0; gap: .5rem; }
+.admin-school-link > span { min-width: 0; }
+.admin-school-link .btn { flex-shrink: 0; }
+.admin-news-heading > div:first-child { flex: 0 0 auto; }
+.admin-news-heading > div:last-child { width: auto !important; justify-content: flex-end; }
+
+@media (max-width: 767.98px) {
+  html:not(.layout-footer-fixed) .layout-page .content-wrapper { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+  .content-wrapper > .container-xxl { padding-top: 1rem; }
+  .content-wrapper .row { --bs-gutter-x: .875rem; --bs-gutter-y: .875rem; }
+  .content-wrapper .card-header { flex-wrap: wrap; }
+  .content-wrapper .table th,
+  .content-wrapper .table td { padding-top: .875rem; padding-bottom: .875rem; }
+  .content-wrapper .btn { min-height: 44px; }
+  .content-wrapper .btn-icon { min-width: 44px; }
+  .admin-dashboard .stat-card-luxury .card-body { padding: 1rem !important; }
+  .admin-page-heading { flex-direction: column; align-items: stretch !important; gap: .75rem; }
+  .admin-news-heading > div:last-child { width: 100% !important; justify-content: stretch; }
+  .admin-page-heading h4 { padding: 0 !important; line-height: 1.4; }
+  .admin-page-heading > div { flex-wrap: wrap; }
+  .admin-page-heading > div .btn { flex: 1 1 auto; }
+  .dataTables_wrapper > .row:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .875rem 1rem; }
+  .dataTables_wrapper > .row:first-child > [class*="col-"] { width: auto; flex: 1 1 auto; margin: 0 !important; padding: 0 !important; }
+  div.dataTables_wrapper div.dataTables_length,
+  div.dataTables_wrapper div.dataTables_filter { margin: 0 !important; padding: 0 !important; }
+  div.dataTables_wrapper div.dataTables_filter input { max-width: 100%; margin-left: 0; }
+  .admin-dashboard .stat-card-luxury h4 { margin-right: .25rem !important; }
+  .mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .modal-bottom-sheet .modal-dialog { margin-bottom: 0; }
+  .modal-bottom-sheet .modal-body { padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-wrapper *, .layout-wrapper *::before, .layout-wrapper *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

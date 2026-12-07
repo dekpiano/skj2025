@@ -237,7 +237,7 @@ $(document).ready(function() {
             if (result.isConfirmed) {
                 $.ajax({
                     url: '<?= base_url('Admin/roles/deleteUser') ?>/' + adminId,
-                    type: 'GET',
+                    type: 'POST',
                     dataType: 'json',
                     success: function(response) {
                         if(response.status) {

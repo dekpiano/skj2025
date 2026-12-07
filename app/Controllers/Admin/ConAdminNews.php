@@ -390,6 +390,10 @@ class ConAdminNews extends \App\Controllers\BaseController
             return $this->response->setStatusCode(400)->setJSON(['error' => 'Invalid file: ' . $imageFile->getErrorString()]);
         }
 
+        if ($imageFile->getSize() > 5 * 1024 * 1024 || !in_array($imageFile->getMimeType(), ['image/jpeg', 'image/png', 'image/gif', 'image/webp'], true)) {
+            return $this->response->setStatusCode(400)->setJSON(['error' => 'Only images up to 5 MB are allowed.']);
+        }
+
         if ($imageFile->hasMoved()) {
             return $this->response->setStatusCode(400)->setJSON(['error' => 'File has already been moved']);
         }

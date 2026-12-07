@@ -8,7 +8,7 @@
 
 <div class="container-xxl flex-grow-1 container-p-y">
     <!-- Header with Mobile-First Responsive Action Buttons -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+    <div class="admin-news-heading d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
             <h4 class="fw-bold mb-1">
                 <span class="text-muted fw-light">แดชบอร์ด /</span> ข่าวประชาสัมพันธ์
@@ -532,7 +532,7 @@
                 formData.append('image', file);
                 
                 try {
-                    const response = await fetch(`${BASE_URL}/Admin/News/uploadImage`, { method: 'POST', body: formData });
+                    const response = await fetch(`${BASE_URL}/Admin/News/uploadImage`, { method: 'POST', body: formData, headers: { [window.adminCsrf.header]: window.adminCsrf.value } });
                     const result = await response.json();
                     if (result.url) {
                         const range = quill.getSelection();

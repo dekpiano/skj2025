@@ -894,10 +894,13 @@
                                         class="bi bi-gear-wide-connected me-1"></i>กลุ่มบริหารทั่วไป</h6>
                                 <a href="https://guardcheck.skj.ac.th/" target="_blank"
                                     class="dropdown-item dropdown-item-skj"><i
-                                        class="bi bi-shield-check"></i> Guard Check (ระบบตรวจเวร)</a>
+                                        class="bi bi-shield-check"></i> ตรวจเวร รปภ</a>
                                 <a href="https://kruwean.skj.ac.th/" target="_blank"
                                     class="dropdown-item dropdown-item-skj"><i
-                                        class="bi bi-person-check"></i> ระบบครูเวร</a>
+                                        class="bi bi-person-check"></i> ครูเวรประจำวัน</a>
+                                <a href="https://checkactivity.skj.ac.th/" target="_blank"
+                                    class="dropdown-item dropdown-item-skj"><i
+                                        class="bi bi-calendar2-check"></i> เช็คชื่อกิจกรรม</a>
                                 <a href="https://general.skj.ac.th/Booking" target="_blank"
                                     class="dropdown-item dropdown-item-skj"><i class="bi bi-building-up"></i>
                                     จองอาคารสถานที่</a>

@@ -79,6 +79,7 @@
 
     <!-- Modern Luxury Theme Extension (Mobile-First Enabled) -->
     <link rel="stylesheet" href="<?=base_url('assets/admin/assets/css/admin-luxury-theme.css?v=' . (file_exists(FCPATH . 'assets/admin/assets/css/admin-luxury-theme.css') ? filemtime(FCPATH . 'assets/admin/assets/css/admin-luxury-theme.css') : '1.5'))?>" />
+    <link rel="stylesheet" href="<?= base_url('assets/admin/assets/css/admin-app-layout.css?v=' . (file_exists(FCPATH . 'assets/admin/assets/css/admin-app-layout.css') ? filemtime(FCPATH . 'assets/admin/assets/css/admin-app-layout.css') : '1')) ?>" />
 
     <style>
         /* Ensure SweetAlert2 is always on top */

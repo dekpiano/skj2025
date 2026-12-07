@@ -1,6 +1,22 @@
 <!-- Core JS -->
 <!-- build:js assets/vendor/js/core.js -->
 <script src="<?=base_url('assets/admin/assets/vendor/libs/jquery/jquery.js')?>"></script>
+<script>
+window.adminCsrf = { name: <?= json_encode(csrf_token()) ?>, value: <?= json_encode(csrf_hash()) ?>, header: <?= json_encode(csrf_header()) ?> };
+$.ajaxPrefilter(function(options, originalOptions, xhr) {
+    const url = new URL(options.url, window.location.href);
+    if (url.origin === window.location.origin && !/^(GET|HEAD|OPTIONS)$/i.test(options.type)) {
+        xhr.setRequestHeader(window.adminCsrf.header, window.adminCsrf.value);
+    }
+});
+$(function() {
+    $('form[method="post" i]').each(function() {
+        if (!this.querySelector('input[name="' + window.adminCsrf.name + '"]')) {
+            $('<input>', {type: 'hidden', name: window.adminCsrf.name, value: window.adminCsrf.value}).appendTo(this);
+        }
+    });
+});
+</script>
 <script src="<?=base_url('assets/admin/assets/vendor/libs/popper/popper.js')?>"></script>
 <script src="<?=base_url('assets/admin/assets/vendor/js/bootstrap.js')?>"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

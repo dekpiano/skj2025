@@ -19,6 +19,32 @@ class WebSettingsModel extends Model
         return $setting ? $setting['setting_value'] : 'off';
     }
 
+    public function getFestivalStatus()
+    {
+        if ($this->getStatus('festival_theme') !== 'on') {
+            return 'off';
+        }
+
+        $schedule = json_decode($this->getStatus('festival_schedule') ?: '', true);
+        if (! is_array($schedule) || empty($schedule['enabled'])) {
+            return 'on';
+        }
+
+        if (empty($schedule['start']) || empty($schedule['end'])) {
+            return 'off';
+        }
+
+        try {
+            $timezone = new \DateTimeZone('Asia/Bangkok');
+            $now = new \DateTimeImmutable('now', $timezone);
+            $start = new \DateTimeImmutable($schedule['start'], $timezone);
+            $end = new \DateTimeImmutable($schedule['end'], $timezone);
+            return $now >= $start && $now < $end ? 'on' : 'off';
+        } catch (\Throwable $e) {
+            return 'off';
+        }
+    }
+
     /**
      * Update setting by name
      */

@@ -68,8 +68,8 @@
     
     <?php if(isset($festival_status) && $festival_status == 'on'): ?>
     <!-- New Year Theme -->
-    <link href="<?=base_url()?>/assets/css/newyear_snow.css" rel="stylesheet">
-    <script src="<?=base_url()?>/assets/js/newyear_snow.js" defer></script>
+    <link href="<?= base_url('assets/css/newyear_snow.css?v=' . filemtime(FCPATH . 'assets/css/newyear_snow.css')) ?>" rel="stylesheet">
+    <script src="<?= base_url('assets/js/newyear_snow.js?v=' . filemtime(FCPATH . 'assets/js/newyear_snow.js')) ?>" defer></script>
     <?php endif; ?>
 
     <!-- Cookie Consent by https://www.cookiewow.com -->

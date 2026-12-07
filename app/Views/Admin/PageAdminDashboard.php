@@ -17,7 +17,7 @@
     $user_role = session('roles')[0] ?? 'Admin';
 ?>
 
-<div class="container-xxl flex-grow-1 container-p-y">
+<div class="container-xxl flex-grow-1 container-p-y admin-dashboard">
     <!-- Compact Modern Executive Header Bar -->
     <div class="card border-0 shadow-xs mb-3 bg-white" style="border-radius: 16px;">
         <div class="card-body p-3 p-md-3">
@@ -92,7 +92,7 @@
         <!-- 1. News Card -->
         <div class="col-6 col-lg-3">
             <div class="card stat-card-luxury h-100">
-                <div class="card-body p-3">
+                <div class="card-body p-3 admin-system-shortcuts">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="stat-icon-wrapper stat-icon-indigo">
                             <i class="bx bx-news"></i>
@@ -276,7 +276,7 @@
                 </div>
                 <div class="card-body p-3">
                     <!-- Super Admin Control -->
-                    <div class="p-2.5 rounded-3 bg-light border mb-2.5">
+                    <div class="admin-system-shortcut rounded-3 bg-light border">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="avatar avatar-xs" style="width: 28px; height: 28px;">
@@ -296,7 +296,7 @@
                     </div>
 
                     <!-- Festival & Theme Setting -->
-                    <div class="p-2.5 rounded-3 bg-light border mb-3">
+                    <div class="admin-system-shortcut rounded-3 bg-light border">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="avatar avatar-xs" style="width: 28px; height: 28px;">
@@ -325,7 +325,7 @@
                     <ul class="list-unstyled mb-0">
                         <?php if (!empty($AboutSchool)) : ?>
                             <?php foreach (array_slice($AboutSchool, 0, 4) as $v_AboutSchool) : ?>
-                                <li class="py-1.5 border-bottom d-flex align-items-center justify-content-between">
+                                <li class="admin-school-link border-bottom d-flex align-items-center justify-content-between">
                                     <span class="text-dark text-truncate me-2" style="font-size: 0.78rem; max-width: 190px;">
                                         <i class="bx bx-check-circle text-primary me-1" style="font-size: 0.85rem;"></i><?= $v_AboutSchool->about_menu ?>
                                     </span>

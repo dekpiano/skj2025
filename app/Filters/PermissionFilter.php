@@ -40,7 +40,7 @@ class PermissionFilter implements FilterInterface
 
         if (!$hasPermission) {
             // You can show a custom "access denied" page
-            return redirect()->to('/Admin/Dashboard')->with('error', 'คุณไม่มีสิทธิ์เข้าถึงหน้านี้');
+            return service('response')->setStatusCode(403)->setBody('คุณไม่มีสิทธิ์เข้าถึงหน้านี้');
         }
     }
 

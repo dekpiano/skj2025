@@ -87,7 +87,7 @@ abstract class BaseController extends Controller
         // Check if table exists first to avoid error if not initialized
         $db = \Config\Database::connect();
         if ($db->tableExists('tb_web_settings')) {
-            $this->data['festival_status'] = $webSettingsModel->getStatus('festival_theme');
+            $this->data['festival_status'] = $webSettingsModel->getFestivalStatus();
             
             $modalStatus = $webSettingsModel->getStatus('welcome_modal_status'); // 'on', 'off'
             $rawItems = $webSettingsModel->getStatus('welcome_modal_items');

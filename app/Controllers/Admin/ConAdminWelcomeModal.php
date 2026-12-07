@@ -9,13 +9,6 @@ class ConAdminWelcomeModal extends BaseController
 {
     public function index()
     {
-        $db = \Config\Database::connect();
-        try {
-            $db->query("ALTER TABLE tb_web_settings MODIFY COLUMN setting_value TEXT NULL");
-        } catch (\Exception $e) {
-            // Ignore if already changed or no permission
-        }
-
         $settingsModel = new WebSettingsModel();
         
         $rawItems = $settingsModel->getStatus('welcome_modal_items');

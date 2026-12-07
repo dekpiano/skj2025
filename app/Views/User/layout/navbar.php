@@ -148,10 +148,11 @@
                                         <h6 class="mega-title"><i
                                                 class="bi bi-gear-wide-connected me-2"></i>กลุ่มบริหารทั่วไป</h6>
                                         <a href="https://guardcheck.skj.ac.th/" target="_blank"
-                                            ><i class="bi bi-shield-check me-2"></i>Guard
-                                            Check (ระบบตรวจเวร)</a>
+                                            ><i class="bi bi-shield-check me-2"></i>ตรวจเวร รปภ</a>
                                         <a href="https://kruwean.skj.ac.th/" target="_blank"><i
-                                                class="bi bi-person-check me-2"></i>ระบบครูเวร</a>
+                                                class="bi bi-person-check me-2"></i>ครูเวรประจำวัน</a>
+                                        <a href="https://checkactivity.skj.ac.th/" target="_blank"><i
+                                                class="bi bi-calendar2-check me-2"></i>เช็คชื่อกิจกรรม</a>
                                         <a href="https://general.skj.ac.th/Booking" target="_blank"><i
                                                 class="bi bi-building-up me-2"></i>จองอาคารสถานที่</a>
                                         <a href="https://carbooking.skj.ac.th/" target="_blank"><i
@@ -403,9 +404,11 @@
 
                     <li class="mob-sub-header"><i class="bi bi-gear-wide-connected me-2"></i>กลุ่มบริหารทั่วไป</li>
                     <li><a href="https://guardcheck.skj.ac.th/" target="_blank" ><i
-                                class="bi bi-shield-check me-2 "></i>Guard Check (ระบบตรวจเวร)</a></li>
+                                class="bi bi-shield-check me-2 "></i>ตรวจเวร รปภ</a></li>
                     <li><a href="https://kruwean.skj.ac.th/" target="_blank"><i
-                                class="bi bi-person-check me-2"></i>ระบบครูเวร</a></li>
+                                class="bi bi-person-check me-2"></i>ครูเวรประจำวัน</a></li>
+                    <li><a href="https://checkactivity.skj.ac.th/" target="_blank"><i
+                                class="bi bi-calendar2-check me-2"></i>เช็คชื่อกิจกรรม</a></li>
                     <li><a href="https://general.skj.ac.th/Booking" target="_blank"><i
                                 class="bi bi-building-up me-2"></i>จองอาคารสถานที่</a></li>
                     <li><a href="https://carbooking.skj.ac.th/" target="_blank"><i
@@ -598,11 +601,15 @@ $curSeg = $uriObj->getSegment(1);
         <div class="services-app-grid mb-3">
             <a href="https://guardcheck.skj.ac.th/" target="_blank" class="service-app-card">
                 <div class="service-icon-circle bg-blue-grad"><i class="bi bi-shield-check"></i></div>
-                <div class="service-label">ระบบตรวจเวร</div>
+                <div class="service-label">ตรวจเวร รปภ</div>
             </a>
             <a href="https://kruwean.skj.ac.th/" target="_blank" class="service-app-card">
                 <div class="service-icon-circle bg-indigo-grad"><i class="bi bi-person-check-fill"></i></div>
-                <div class="service-label">ระบบครูเวร</div>
+                <div class="service-label">ครูเวรประจำวัน</div>
+            </a>
+            <a href="https://checkactivity.skj.ac.th/" target="_blank" class="service-app-card">
+                <div class="service-icon-circle bg-purple-grad"><i class="bi bi-calendar2-check-fill"></i></div>
+                <div class="service-label">เช็คชื่อกิจกรรม</div>
             </a>
             <a href="https://general.skj.ac.th/Booking" target="_blank" class="service-app-card">
                 <div class="service-icon-circle bg-purple-grad"><i class="bi bi-building-up"></i></div>

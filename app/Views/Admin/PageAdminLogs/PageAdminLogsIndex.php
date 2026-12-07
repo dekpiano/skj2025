@@ -193,7 +193,7 @@ if (!function_exists('formatThaiDate')) {
             <div class="card-body pt-3">
                 <form id="filter-form" method="GET" action="<?= base_url('Admin/Logs') ?>">
                     <div class="row g-3">
-                        <div class="col-12 col-md-4 col-lg-3">
+                        <div class="col-12 col-md-4 col-lg-2">
                             <label class="form-label text-dark fw-semibold small">ค้นหาคำสำคัญ</label>
                             <input type="text" name="search" class="form-control" placeholder="ชื่อผู้ใช้, IP, URL..." value="<?= esc($filters['search'] ?? '') ?>">
                         </div>
@@ -221,7 +221,7 @@ if (!function_exists('formatThaiDate')) {
                             <label class="form-label text-dark fw-semibold small">ถึงวันที่</label>
                             <input type="date" name="end_date" class="form-control" value="<?= esc($filters['end_date'] ?? '') ?>">
                         </div>
-                        <div class="col-12 col-lg-1 d-flex align-items-end">
+                        <div class="col-12 col-lg-2 d-flex align-items-end">
                             <button type="submit" class="btn btn-primary w-100"><i class="bx bx-search"></i> กรอง</button>
                         </div>
                     </div>
@@ -356,7 +356,9 @@ if (!function_exists('formatThaiDate')) {
         }).then((result) => {
             if (result.isConfirmed) {
                 $btn.addClass('disabled').find('.spinner-border').removeClass('d-none');
-                window.location.href = url;
+                const form = $('<form>', {method: 'POST', action: url});
+                form.append($('<input>', {type: 'hidden', name: <?= json_encode(csrf_token()) ?>, value: <?= json_encode(csrf_hash()) ?>}));
+                form.appendTo('body').trigger('submit');
             }
         });
     });
