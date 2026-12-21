@@ -61,6 +61,34 @@ $(function() {
 <!-- Mobile-First Interactive Handlers -->
 <script>
 $(document).ready(function() {
+    let adminNavigationTimer = null;
+    document.addEventListener('click', function(event) {
+        const link = event.target.closest('a[href]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.target && link.target.toLowerCase() !== '_self' || link.hasAttribute('download')) return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        let destination;
+        try { destination = new URL(link.href, window.location.href); } catch (_) { return; }
+        if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+        const adminBase = new URL("<?= base_url('Admin') ?>", window.location.href);
+        if (!destination.pathname.startsWith(adminBase.pathname.replace(/\/$/, ''))) return;
+        clearTimeout(adminNavigationTimer);
+        adminNavigationTimer = setTimeout(function() {
+            const skeleton = document.getElementById('admin-page-loading');
+            const progress = document.getElementById('admin-navigation-progress');
+            if (skeleton) skeleton.classList.add('is-visible');
+            if (progress) { progress.style.opacity = '1'; progress.style.width = '75%'; }
+        }, 140);
+    });
+    window.addEventListener('pageshow', function() {
+        clearTimeout(adminNavigationTimer);
+        const skeleton = document.getElementById('admin-page-loading');
+        const progress = document.getElementById('admin-navigation-progress');
+        if (skeleton) skeleton.classList.remove('is-visible');
+        if (progress) { progress.style.opacity = '0'; progress.style.width = '0'; }
+    });
+
     // Mobile Bottom Nav: Menu Drawer Toggle (triggers Sneat Sidebar)
     $('#btn-toggle-mobile-menu').on('click', function(e) {
         e.preventDefault();

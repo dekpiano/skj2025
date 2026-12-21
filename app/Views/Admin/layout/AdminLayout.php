@@ -1,5 +1,21 @@
 <?= $this->include('Admin/layout/AdminHeader') ?>
 
+<style>
+    .admin-navigation-progress { position: fixed; z-index: 1000000; inset: 0 auto auto 0; width: 0; height: 3px; opacity: 0; background: linear-gradient(90deg, #696cff, #03c3ec); transition: width .25s ease, opacity .2s ease; }
+    .content-wrapper { position: relative; }
+    .admin-page-loading { display: none; position: absolute; z-index: 5; inset: 0; padding: 1.5rem; background: #f5f5f9; }
+    .admin-page-loading.is-visible { display: block; }
+    .admin-page-loading__heading, .admin-page-loading__toolbar i, .admin-page-loading__card { background: linear-gradient(100deg, #e7e7ee 30%, #f4f4f7 50%, #e7e7ee 70%); background-size: 200% 100%; animation: admin-skeleton-shimmer 1.3s ease-in-out infinite; border-radius: .75rem; }
+    .admin-page-loading__heading { width: 38%; height: 2rem; margin-bottom: 1.5rem; }
+    .admin-page-loading__toolbar { display: flex; gap: .75rem; margin-bottom: 1.25rem; }
+    .admin-page-loading__toolbar i { width: 6rem; height: 2.5rem; }
+    .admin-page-loading__card { height: 14rem; margin-bottom: 1rem; background-color: #fff; }
+    .admin-page-loading__card--short { height: 8rem; }
+    @keyframes admin-skeleton-shimmer { to { background-position-x: -200%; } }
+    @media (prefers-reduced-motion: reduce) { .admin-page-loading__heading, .admin-page-loading__toolbar i, .admin-page-loading__card { animation: none; } }
+</style>
+<div class="admin-navigation-progress" id="admin-navigation-progress" aria-hidden="true"></div>
+
 <!-- Layout wrapper -->
 <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
@@ -16,6 +32,12 @@
             <!-- Content wrapper -->
             <div class="content-wrapper">
                 <?= $this->renderSection('content') ?>
+                <div class="admin-page-loading" id="admin-page-loading" aria-hidden="true" aria-label="กำลังโหลดหน้า">
+                    <div class="admin-page-loading__heading"></div>
+                    <div class="admin-page-loading__toolbar"><i></i><i></i><i></i></div>
+                    <div class="admin-page-loading__card"></div>
+                    <div class="admin-page-loading__card admin-page-loading__card--short"></div>
+                </div>
             </div>
             <!-- Content wrapper -->
         </div>

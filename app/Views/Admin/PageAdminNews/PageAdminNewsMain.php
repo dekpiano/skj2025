@@ -475,6 +475,7 @@
     let pondAlbum;
     let quill;
     let quillFB;
+    let pendingNewsImages = new Map();
     const BASE_URL = "<?= base_url() ?>";
 
     $(document).ready(function() {
@@ -519,6 +520,48 @@
         });
 
         quillFB = new Quill('#editor_facebook', { theme: 'snow', placeholder: 'เนื้อหาจาก Facebook...' });
+
+        async function uploadNewsContentImage(file) {
+            const formData = new FormData();
+            formData.append('image', file);
+            const response = await fetch(`${BASE_URL}/Admin/News/uploadImage`, { method: 'POST', body: formData, headers: { [window.adminCsrf.header]: window.adminCsrf.value } });
+            const result = await response.json();
+            if (!response.ok || !result.url) throw new Error(result.error || 'Image upload failed');
+            return result.url;
+        }
+
+        async function insertNewsContentImages(files, index) {
+            let insertAt = index;
+            for (const file of files) {
+                const previewUrl = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(new Error('Cannot preview selected image'));
+                    reader.readAsDataURL(file);
+                });
+                pendingNewsImages.set(previewUrl, file);
+                quill.insertEmbed(insertAt++, 'image', previewUrl, 'user');
+            }
+        }
+
+        quill.root.addEventListener('drop', function(event) {
+            const images = Array.from(event.dataTransfer?.files || []).filter(file => file.type.startsWith('image/'));
+            if (!images.length) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const caret = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+            const blot = caret && Quill.find(caret.startContainer);
+            const range = quill.getSelection();
+            insertNewsContentImages(images, blot ? quill.getIndex(blot) : (range ? range.index : quill.getLength() - 1));
+        });
+
+        quill.root.addEventListener('paste', function(event) {
+            const images = Array.from(event.clipboardData?.files || []).filter(file => file.type.startsWith('image/'));
+            if (!images.length) return;
+            event.preventDefault();
+            const range = quill.getSelection(true);
+            insertNewsContentImages(images, range ? range.index : quill.getLength() - 1);
+        });
 
         // Image Handler for Quill (Upload to server)
         function quillImageHandler() {
@@ -597,20 +640,34 @@
             }, 'json');
         });
 
-        $('#form-news-manage').submit(function(e) {
+        $('#form-news-manage').submit(async function(e) {
             e.preventDefault();
-            const formData = new FormData(this);
+            const formElement = this;
             const isUpdate = $('#news_id').val() !== '';
+            const submitButton = $('#submitNewsBtn').prop('disabled', true);
+            submitButton.find('.spinner-border').removeClass('d-none');
+            let contentHtml = quill.root.innerHTML;
+            try {
+                for (const [previewUrl, file] of pendingNewsImages) {
+                    const remoteUrl = await uploadNewsContentImage(file);
+                    contentHtml = contentHtml.split(previewUrl).join(remoteUrl);
+                }
+            } catch (error) {
+                submitButton.prop('disabled', false).find('.spinner-border').addClass('d-none');
+                Swal.fire({ icon: 'error', title: 'อัปโหลดรูปไม่สำเร็จ', text: error.message });
+                return;
+            }
+            const formData = new FormData(formElement);
             
             // Set value for Add and Update fields specifically due to old controller structure
             if(isUpdate) {
                 formData.set('edit_news_topic', $('#news_topic').val());
-                formData.set('edit_news_content', quill.root.innerHTML);
+                formData.set('edit_news_content', contentHtml);
                 formData.set('edit_news_date', $('#news_date').val());
                 formData.set('edit_news_category', $('#news_category').val());
                 formData.set('edit_news_id', $('#news_id').val());
             } else {
-                formData.set("news_content", quill.root.innerHTML);
+                formData.set("news_content", contentHtml);
             }
 
             const pondFile = pond ? pond.getFile() : null;
@@ -641,6 +698,7 @@
                 },
                 success: function(response) {
                     if (response.status) {
+                        pendingNewsImages.clear();
                         $('#ModalNews').modal('hide');
                         Swal.fire({ icon: 'success', title: 'สำเร็จ!', text: response.message, timer: 1500, showConfirmButton: false });
                         

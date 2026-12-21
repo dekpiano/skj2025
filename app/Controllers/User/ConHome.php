@@ -59,12 +59,13 @@ class ConHome extends BaseController
         
         $page_data['spotlights'] = $this->spotlightModel->where('spotlight_status', 'on')->orderBy('spotlight_date', 'DESC')->findAll();
       
-        $page_data['banner'] = $this->BannerModel->select('banner_id,banner_name,banner_img,banner_img_mobile,banner_linkweb,banner_status,banner_end_date')
+        $page_data['banner'] = $this->BannerModel->select('banner_id,banner_name,banner_img,banner_img_mobile,banner_linkweb,banner_status,banner_date,banner_end_date')
                                         ->where('banner_status','on')
                                         ->groupStart()
                                             ->where('banner_end_date', null)
                                             ->orWhere('banner_end_date >=', date('Y-m-d'))
                                         ->groupEnd()
+                                        ->orderBy('banner_date', 'DESC')
                                         ->orderBy('banner_id', 'DESC')
                                         ->findAll();
         $page_data['ConutStudent'] = $this->StudentModel->CountStudentAll();
