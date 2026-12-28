@@ -44,6 +44,8 @@ $routes->get('SelectSystem', 'User\ConLogin::selectSystem');
 $routes->get('About', 'User\ConAboutSchool::index');
 $routes->get('About/(:any)', 'User\ConAboutSchool::AboutDetail/$1');
 $routes->get('Board', 'User\ConBoard::index');
+$routes->get('NewYear2570', 'User\NewYearWishes::feed');
+$routes->post('NewYear2570', 'User\NewYearWishes::submit', ['filter' => 'csrf']);
 
 
 $routes->match(['GET', 'POST'],'News', 'User\ConNews::NewsMain');
@@ -138,6 +140,9 @@ $routes->group('Admin', ['filter' => 'permission:Admin', 'namespace' => 'App\Con
     $routes->post('toggleFestival', 'ConAdminSettings::toggleFestival', ['filter' => 'permission:Admin']);
 
     // Admin Welcome Modal
+    $routes->get('NewYear2570', 'NewYearReview::index');
+    $routes->post('NewYear2570/(:num)', 'NewYearReview::moderate/$1');
+    $routes->post('NewYear2570/SyncAll', 'NewYearReview::syncAll');
     $routes->get('WelcomeModal', 'ConAdminWelcomeModal::index', ['filter' => 'permission:Admin']);
     $routes->match(['GET', 'POST'], 'WelcomeModal/Update', 'ConAdminWelcomeModal::updateSetting', ['filter' => 'permission:Admin']);
 });

@@ -12,7 +12,7 @@ class RemoteUploadService
     protected string $token;
     protected string $baseUrl;
 
-    public function __construct()
+    public function __construct(private bool $verifyTls = false)
     {
         $this->uploadUrl = env('upload.server.url') ?: 'https://skj.nsnpao.go.th/upload.php';
         $this->deleteUrl = env('upload.server.delete.url') ?: 'https://skj.nsnpao.go.th/delete.php';
@@ -108,7 +108,7 @@ class RemoteUploadService
                     'X-Auth-Token' => $this->token,
                 ],
                 'http_errors' => false,
-                'verify'      => false,
+                'verify'      => $this->verifyTls,
                 'timeout'     => 30,
             ]);
 
@@ -202,14 +202,26 @@ class RemoteUploadService
                     'X-Auth-Token: ' . $this->token,
                 ]);
                 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-                curl_setopt($ch, CURLOPT_TIMEOUT, 120);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, $this->verifyTls);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, $this->verifyTls ? 2 : 0);
+                curl_setopt($ch, CURLOPT_TIMEOUT, $this->verifyTls ? 10 : 120);
+                if ($this->verifyTls) {
+                    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
+                }
 
                 $rawBody = curl_exec($ch);
+                if ($this->verifyTls && $rawBody === false && curl_errno($ch) === CURLE_COULDNT_CONNECT) {
+                    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+                    $rawBody = curl_exec($ch);
+                }
                 $statusCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
                 $curlError = curl_error($ch);
+                $curlCode = curl_errno($ch);
                 curl_close($ch);
+
+                if ($this->verifyTls && $rawBody === false) {
+                    return ['status' => 'error', 'curlCode' => $curlCode, 'httpStatus' => $statusCode];
+                }
 
                 if ($rawBody !== false) {
                     $body = json_decode((string) $rawBody, true);
@@ -229,6 +241,7 @@ class RemoteUploadService
                     log_message('error', "RemoteUploadService native cURL failed for {$filename}: {$errorMessage}");
 
                     return [
+                        'httpStatus' => $statusCode,
                         'status'  => 'error',
                         'message' => "อัปโหลดไฟล์ไปยังเซิร์ฟเวอร์ปลายทางไม่สำเร็จ: {$errorMessage}",
                     ];
@@ -256,7 +269,7 @@ class RemoteUploadService
                 'multipart'   => $postData,
                 'headers'     => $headers,
                 'http_errors' => false,
-                'verify'      => false,
+                'verify'      => $this->verifyTls,
                 'timeout'     => 120,
             ]);
 

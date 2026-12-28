@@ -19,6 +19,12 @@ class WebSettingsModel extends Model
         return $setting ? $setting['setting_value'] : 'off';
     }
 
+    public static function newYear2570Active(string $festivalStatus): bool
+    {
+        $today = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Bangkok')))->format('Y-m-d');
+        return $festivalStatus === 'on' && $today >= '2026-12-28' && $today <= '2027-01-10';
+    }
+
     public function getFestivalStatus()
     {
         if ($this->getStatus('festival_theme') !== 'on') {

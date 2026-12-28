@@ -1,3 +1,8 @@
+<?php
+if (\App\Models\WebSettingsModel::newYear2570Active($festival_status ?? 'off')) {
+    echo view('Components/NewYear2570');
+}
+?>
 <style>
 @media screen and (max-width: 453px) {
     .AdmissionFooter a {
@@ -389,7 +394,12 @@
                 var welcomeModal = new bootstrap.Modal(welcomeModalEl, {
                     keyboard: false
                 });
-                welcomeModal.show();
+                const greeting = document.querySelector('#ny2570[open]');
+                if (greeting) {
+                    greeting.addEventListener('close', () => welcomeModal.show(), { once: true });
+                } else {
+                    welcomeModal.show();
+                }
                 
                 // บันทึกสถานะว่าแสดงในวันนี้แล้ว
                 localStorage.setItem('welcome_modal_last_shown', today);

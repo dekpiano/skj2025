@@ -69,6 +69,14 @@
             </a>
         </li>
 
+        <!-- New Year Wishes -->
+        <li class="menu-item <?= $uri->getSegment(2) == 'NewYear2570' ? "active" : "" ?>">
+            <a href="<?= base_url('Admin/NewYear2570'); ?>" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-gift"></i>
+                <div data-i18n="Analytics">คำอวยพรปีใหม่ 2570</div>
+            </a>
+        </li>
+
         <!-- About School Dropdown -->
         <li class="menu-item <?= $uri->getSegment(2) == 'AboutSchool' ? "active open" : "" ?>">
             <a href="javascript:void(0);" class="menu-link menu-toggle">

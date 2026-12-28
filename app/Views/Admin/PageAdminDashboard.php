@@ -77,6 +77,9 @@
             <i class="bx bx-images text-warning"></i>
             <span>เปลี่ยนแบนเนอร์</span>
         </a>
+        <a href="<?= base_url('Admin/NewYear2570') ?>" class="quick-chip">
+            <i class="bx bx-gift text-primary"></i> ตรวจคำอวยพรปีใหม่
+        </a>
         <a href="<?= base_url('Admin/WelcomeModal') ?>" class="quick-chip">
             <i class="bx bx-bell text-danger"></i>
             <span>ป๊อปอัปแจ้งเตือน</span>
