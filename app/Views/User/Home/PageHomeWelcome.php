@@ -522,8 +522,8 @@
     <div class="container position-relative" style="z-index: 2;">
         <div class="row align-items-center g-4 g-xl-5">
 
-            <!-- Director Column (Left on Desktop) -->
-            <div class="col-lg-5 order-2 order-lg-1 wow fadeInLeft" data-wow-delay="0.2s">
+            <!-- Director Column (Right on Desktop) -->
+            <div class="col-lg-5 order-2 wow fadeInRight" data-wow-delay="0.2s">
                 <div class="director-showcase-card">
                     <!-- Director Photo with Signature & Badge -->
                     <div class="director-img-wrap">
@@ -548,8 +548,8 @@
                 </div>
             </div>
 
-            <!-- Content Column (Right on Desktop) -->
-            <div class="col-lg-7 order-1 order-lg-2 ps-lg-4 ps-xl-5 wow fadeInRight" data-wow-delay="0.3s">
+            <!-- Content Column (Left on Desktop) -->
+            <div class="col-lg-7 order-1 pe-lg-4 pe-xl-5 wow fadeInLeft" data-wow-delay="0.3s">
                 <!-- Subtitle Badge -->
                 <div class="welcome-badge-wrap">
                     <div class="welcome-badge">

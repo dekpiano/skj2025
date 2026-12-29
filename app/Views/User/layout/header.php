@@ -72,6 +72,36 @@
     <script src="<?= base_url('assets/js/newyear_snow.js?v=' . filemtime(FCPATH . 'assets/js/newyear_snow.js')) ?>" defer></script>
     <?php endif; ?>
 
+    <?php if (service('request')->getUri()->getTotalSegments() > 0): ?>
+        <?php
+        // Pick once per page, not on scroll. The monument needs its homepage SVG mask.
+        $campusScenes = ['academic', 'classroom', 'court', 'gate', 'gym', 'shelter', 'walkway'];
+        $campusScene = $campusScenes[array_rand($campusScenes)];
+        ?>
+        <style id="campus-subpage">
+            :root {
+                --campus-scene: url('<?= base_url("assets/img/campus-hd/{$campusScene}.webp") ?>');
+            }
+            body :is(.skj-page-header, .container-fluid.page-header, .about-page-hero,
+                     .skj-news-header, .course-header, .email-header, .group-header) {
+                background:
+                    linear-gradient(115deg, rgba(19,39,78,.82), rgba(24,55,94,.63)),
+                    var(--campus-scene) center bottom / cover no-repeat,
+                    linear-gradient(125deg, #ffdfed, #a9dfff) !important;
+            }
+            body .skj-page-header::before { background: none; }
+            body .skj-page-header :is(.text-white-50, .breadcrumb-item a) {
+                color: #f4f8ff !important;
+                text-shadow: 0 1px 3px #12294b;
+            }
+            body .board-container {
+                background:
+                    linear-gradient(#f8faffdb, #f8faffad 70%, #f8faff) top / 100% 320px no-repeat,
+                    var(--campus-scene) center top / auto 320px no-repeat, #f8faff;
+            }
+        </style>
+    <?php endif; ?>
+
     <!-- Cookie Consent by https://www.cookiewow.com -->
     <!-- <script type="text/javascript" src="https://cookiecdn.com/cwc.js"></script>
     <script id="cookieWow" type="text/javascript" src="https://cookiecdn.com/configs/npYemaQ118ypmUfmagcae3jg" data-cwcid="npYemaQ118ypmUfmagcae3jg"></script> -->

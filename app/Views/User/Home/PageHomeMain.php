@@ -3,6 +3,8 @@ if (\App\Models\WebSettingsModel::newYear2570Active($festival_status ?? 'off')) 
     echo view('Components/NewYear2570');
 }
 ?>
+<link rel="stylesheet" href="<?=base_url('assets/css/campus-journey.css?v=' . filemtime(FCPATH . 'assets/css/campus-journey.css')) ?>">
+<script defer src="<?=base_url('assets/js/campus-journey.js?v=' . filemtime(FCPATH . 'assets/js/campus-journey.js')) ?>"></script>
 <style>
 @media screen and (max-width: 453px) {
     .AdmissionFooter a {

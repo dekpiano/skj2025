@@ -1,0 +1,109 @@
+/* Animate compositor properties instead of relaying out snow on every frame. */
+@keyframes campus-snow-fall {
+  50% { transform: translate3d(var(--drift), 50vh, 0); }
+  100% { transform: translate3d(0, calc(100vh + 12px), 0); opacity: 0; }
+}
+@media (max-width: 991px) {
+  #snow-container .snowflake { animation-name: campus-snow-fall; }
+  .journey-section, .journey-section .reward-glass-card,
+  .journey-section .skj-news-card, .journey-section .counter-glass-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+.welcome-section .director-img-wrap img,
+.management-section .manager-img-wrapper img {
+  aspect-ratio: auto 1 / 1;
+}
+
+.welcome-section .director-showcase-card{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.welcome-section .director-showcase-card::before{content:none!important}
+
+.journey-section{isolation:isolate;background:transparent!important}
+ .journey-section::before,.journey-section::after{background:none!important}
+ .campus-depth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffffa6,#ffffff36 70%,#ffffff24)}
+ .hero-carousel-wrapper.journey-section .slider-img-container{max-width:86%;margin:auto}
+ .journey-section .premium-feature-card{background:linear-gradient(100deg,#fffffff2 12%,#ffffffbc 50%,#ffffff55)!important;backdrop-filter:none!important}
+ .journey-section .premium-feature-card::before{opacity:.2}
+ .journey-section .skj-news-card,.journey-section .reward-glass-card{background-color:rgba(255,255,255,.9)}
+ @media(max-width:760px){.campus-depth .campus-art{width:106%!important;bottom:40%!important}.journey-section .premium-feature-card{background:linear-gradient(#ffffff50,#fffffff2 58%)!important}}
+.management-section.journey-section{padding:clamp(64px,7vw,112px) 0;background:linear-gradient(#edf7ff,#fff2f6 48%,#e1f1ff)!important}
+ .management-section :is(.mgmt-shape,.mgmt-blob,.mgmt-svg-bg){display:none}
+ .management-section .campus-depth{background:transparent!important}
+ .management-section .campus-depth>svg:not(.campus-art){display:none}
+ .management-section .campus-depth .campus-art{
+   left:50%!important;translate:-50% 0;width:108%!important;height:100%!important;
+   bottom:9%!important;filter:saturate(.85);opacity:.79;
+   mask-image:linear-gradient(transparent 8%,#000 53%,#000 84%,transparent 100%);
+ }
+ .management-section .campus-depth::after{
+   background:linear-gradient(#f4faff 1%,#fff5f9d9 22%,#fff7fa40 55%,#eaf4ff55 76%,#eaf4ff 100%);
+ }
+ .management-section .manager-card{filter:drop-shadow(0 10px 10px #24385826)}
+ .management-section .manager-card::after{
+   content:"";position:absolute;inset:auto 8% -4% 8%;height:9%;z-index:-1;
+   background:radial-gradient(ellipse,#36486838,transparent 70%);filter:blur(5px);
+ }
+ @media(max-width:991px){
+   .management-section .campus-depth .campus-art{width:165%!important;bottom:28%!important;height:64%!important;opacity:.56}
+   .management-section .campus-depth::after{background:linear-gradient(#f4faff,#fff5f980 35%,#edf7ff38 60%,#eaf4ff)}
+ }
+.festive-section-snow{display:none!important}
+ body .footer-main{
+   background-image:linear-gradient(to bottom,var(--studio-edge) 0,
+     #bbd6fa 46px,#639acc 96px,rgba(24,80,133,.95) 150px,
+     rgba(12,48,87,.91) 55%,rgba(6,22,43,.96) 100%),
+     url('/uploads/background/bg-footer.png');
+   background-size:cover;
+ }
+ .footer-main::before{content:none!important}
+ .footer-main .text-white-50{color:#e5efff!important}
+ .stdio-video-frame{position:relative}
+ .stdio-video-frame>iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+ @media(max-width:991px){
+   /* Keep the embedded player at its final size while YouTube initializes. */
+   .stdio-section .stdio-video-wrapper.wow{
+     animation:none!important;transform:none!important;visibility:visible!important;
+   }
+ }
+ .journey-section :is(.reward-sec-title,.reward-card-title a,.group-sec-title,.stdio-title,.slogan-item){
+   color:#12294b!important;text-shadow:0 1px 3px #fff;
+ }
+ .journey-section :is(.section-subtitle,.text-muted,.welcome-desc,.line-2,.feature-desc,
+   .stat-unit,.stat-label-sub,.news-sec-desc,.group-sec-desc,.reward-sec-desc,.stdio-desc,.skj-fb-category){
+   color:#30435b!important;text-shadow:0 1px 3px #fff;
+ }
+ .journey-section :is(.reward-date-meta,.reward-date-meta span,.post-meta,.post-meta span,
+   .stdio-subtitle,.feature-tag,.badge-skj-blue,.nav-link.active){color:#074d86!important}
+ .journey-section :is(.badge-skj-pink,.skj-spotlight-section .text-primary){color:#a31651!important}
+ .journey-section :is(.reward-sec-badge,.group-sec-badge,.news-sec-badge){
+   color:#174570!important;background:#eff7ff!important;
+ }
+ .journey-section :is(.reward-action-btn,.btn-luxury-reward,.director-hotline-btn){
+   background:#154c80!important;color:white!important;
+ }
+ .journey-section .hotline-number{color:white!important}
+ .journey-section :is(.reward-action-btn,.btn-luxury-reward,.director-hotline-btn):hover{background:#10335c!important}
+ .journey-section .reward-card-title a:hover{color:#9b1649!important;text-decoration:underline}
+ .journey-section :is(.slogan-text-group,.reward-card-body,.counter-glass-card){
+   background:rgba(255,255,255,.91);border-radius:18px;
+ }
+ .journey-section .slogan-text-group{padding:1rem}
+ .journey-section :is(.stdio-desc,.welcome-desc,.reward-sec-desc,.group-sec-desc,.news-sec-desc){
+   background:rgba(255,255,255,.85);border-radius:12px;padding:.45em .8em;
+ }
+ .journey-section[class]{
+   background:linear-gradient(to bottom,var(--edge-in),var(--edge-out))!important;
+ }
+ .journey-section>.campus-depth{
+   --blend:min(28%,clamp(85px,13vw,210px));
+   mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.15) calc(var(--blend)*.25),
+     #000 var(--blend),#000 calc(100% - var(--blend)),
+     rgba(0,0,0,.15) calc(100% - var(--blend)*.25),transparent);
+ }
