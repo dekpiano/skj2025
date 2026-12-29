@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKJ • ทดลองเลื่อนหน้าหลัก</title>
+<style>
+body{margin:0;background:#f4faff;color:#21496c;font:18px Tahoma,sans-serif}
+p{margin:20vh auto;text-align:center}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
+</style>
+<p role="status">กำลังเปิดหน้าหลัก…</p>
+<script>
+// Keep the original page's markup, styles, scripts and carousel initialization together.
+const frame=document.createElement('iframe');
+frame.title='หน้าหลักโรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์';
+frame.allowFullscreen=true;
+const statusLine=document.querySelector('p');
+async function preview(){
+ const response=await fetch('/');
+ if(!response.ok)throw Error(response.status);
+ let html=await response.text();
+ // The local dev server generates HTTPS links with a self-signed certificate.
+ if(location.hostname==='localhost')html=html.replaceAll('https://localhost/',location.origin+'/');
+ const doc=new DOMParser().parseFromString(html,'text/html');
+
+ if(!doc.querySelector('.hero-carousel-wrapper'))throw Error('Homepage unavailable');
+ // Skip only the seasonal entry screen in this isolated preview.
+
+ doc.querySelectorAll('#ny2570,script[src*="/newyear2570.js"]').forEach(node=>node.remove());
+ frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
+ statusLine.replaceWith(frame);
+}
+preview().catch(()=>{statusLine.textContent='เปิดหน้าทดลองไม่สำเร็จ กรุณาโหลดหน้าใหม่'});
+</script>
+</html>

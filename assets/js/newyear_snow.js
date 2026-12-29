@@ -3,6 +3,21 @@
     const year = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
     const thaiYear = year + 543;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snowCapTargets = '.skj-news-card, .reward-glass-card, .skj-fb-card, .excellence-card, .pillar-card, .premium-feature-card, .counter-glass-card, .news-article-card';
+    document.querySelectorAll(snowCapTargets).forEach((card) => {
+        const cap = document.createElement('span');
+        cap.className = 'festive-card-snow';
+        cap.setAttribute('aria-hidden', 'true');
+        card.classList.add('festive-snow-capped');
+        card.prepend(cap);
+    });
+    document.querySelectorAll('.news-section, .news-reward-section, .skj-group-section').forEach((section) => {
+        const cap = document.createElement('span');
+        cap.className = 'festive-section-snow';
+        cap.setAttribute('aria-hidden', 'true');
+        section.classList.add('festive-snow-capped');
+        section.prepend(cap);
+    });
     const footer = document.querySelector('.footer-main');
     if (footer) {
         const scene = document.createElement('div');
