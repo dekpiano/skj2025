@@ -159,6 +159,10 @@ class ConAdminNews extends \App\Controllers\BaseController
            'news_content' => $this->request->getPost('news_content'),
            'news_date' => $this->request->getPost('news_date'),
            'news_category' => $this->request->getPost('news_category'),
+            'news_pinned' => (int) ($this->request->getPost('news_pinned') === '1'),
+            'news_short_title' => trim((string) $this->request->getPost('news_short_title')),
+            'news_summary' => trim((string) $this->request->getPost('news_summary')),
+            'news_documents' => trim((string) $this->request->getPost('news_documents')),
            'personnel_id' => session('AdminID')
         ];
         $builder->insert($data);
@@ -241,6 +245,10 @@ class ConAdminNews extends \App\Controllers\BaseController
             'news_content' => $newContent,
             'news_date' => $this->request->getPost('edit_news_date'),
             'news_category' => $this->request->getPost('edit_news_category'),
+            'news_pinned' => (int) ($this->request->getPost('news_pinned') === '1'),
+            'news_short_title' => trim((string) $this->request->getPost('news_short_title')),
+            'news_summary' => trim((string) $this->request->getPost('news_summary')),
+            'news_documents' => trim((string) $this->request->getPost('news_documents')),
             'personnel_id' => session('AdminID')
         ];
 

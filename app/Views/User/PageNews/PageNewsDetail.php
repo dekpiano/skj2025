@@ -23,22 +23,8 @@
 
     /* Page Header / Hero */
     .skj-news-header {
-        position: relative;
-        padding: 60px 0 75px;
-        background: linear-gradient(135deg, rgba(26, 42, 77, 0.94) 0%, rgba(13, 30, 65, 0.9) 100%), 
-                    url(<?= news_image_url($news->news_img, 'cover') ?>) center center no-repeat;
-        background-size: cover;
-        border-radius: 0 0 36px 36px;
-        color: #fff;
-        margin-bottom: -35px;
-    }
-
-    @media (min-width: 992px) {
-        .skj-news-header {
-            padding: 85px 0 100px;
-            border-radius: 0 0 60px 60px;
-            margin-bottom: -45px;
-        }
+        background: white;
+        padding: 28px 0 12px;
     }
 
     .skj-news-header .breadcrumb {
@@ -712,7 +698,61 @@
         transform: translateX(-50%) translateY(0);
         opacity: 1;
     }
+
+    .skj-news-header .breadcrumb .breadcrumb-item a,
+    .skj-news-header .breadcrumb .breadcrumb-item.active,
+    .skj-news-header .breadcrumb .breadcrumb-item::before { color: #125abd; }
+    .news-reading-progress {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        z-index: 1050;
+        background: linear-gradient(90deg,#0872df,#249ffd,#fb7e9c);
+        transform-origin: left;
+        transform: scaleX(0);
+        pointer-events: none;
+    }
+    .news-article-card { overflow-wrap: anywhere; }
+    .news-article-card .news-feature-img { object-fit: contain; }
+    .news-brief {
+        padding: clamp(16px,3vw,28px);
+        margin-bottom: 20px;
+        background: linear-gradient(115deg,#e0f2ff,#f6fbff);
+        border: 1px solid #96cafa;
+        border-radius: 18px;
+    }
+    .news-brief h2 { font-size: 1.25em; border-left: 5px solid #1277dc; padding-left: 12px; }
+    .news-brief p { padding: 10px 0; margin: 0; color: #193459; }
+    .news-brief p + p { border-top: 1px solid #cbdff2; }
+    .news-files { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .news-files a { flex: 1 1 240px; padding: 14px; background: #0667ce; color: white; border-radius: 14px; text-align: center; }
+    .news-files a:hover { background: #164885; }
+    .news-toolbar { flex-wrap: wrap; gap: 12px; }
+    @media print {
+        header, footer, nav, .skj-news-header, .news-toolbar, .news-reading-progress,
+        .news-side-column, .news-article-card button, .back-to-top { display: none !important; }
+        .news-main-column { width: 100% !important; }
+        .news-article-card { box-shadow: none; padding: 0; visibility: visible !important; animation: none !important; }
+        .news-files a { color: black; }
+        .news-files a::after { content: " (" attr(href) ")"; }
+    }
+    .news-reading-layout.is-portrait .news-feature-img-wrapper { position: relative; display: block; cursor: zoom-in; }
+    .news-reading-layout.is-portrait .news-feature-img { max-height: none; }
+    .news-reading-layout.is-portrait .news-feature-img-wrapper::after {
+        content: '⤢ ขยายภาพ'; position: absolute; right: 8px; bottom: 8px;
+        background: #142f56de; color: white; padding: 6px 12px; border-radius: 18px;
+    }
+    @media screen and (min-width: 992px) {
+        .news-reading-layout.is-portrait {
+            display: grid; grid-template-columns: 38% minmax(0,1fr);
+            align-items: start; gap: 22px;
+        }
+        .news-reading-layout.is-portrait .news-feature-img-wrapper {
+            position: sticky; top: 105px; margin: 0;
+        }
+    }
 </style>
+<div class="news-reading-progress" aria-hidden="true"></div>
 
 <!-- Top Breadcrumb Banner -->
 <div class="skj-news-header wow fadeIn" data-wow-delay="0.1s">
@@ -724,19 +764,19 @@
                 <li class="breadcrumb-item active text-truncate" style="max-width: 250px;" aria-current="page"><?= esc($news->news_category ?? 'รายละเอียดข่าว') ?></li>
             </ol>
         </nav>
-        <div class="d-none d-md-block text-white-50 small">
-            <i class="bi bi-info-circle me-1"></i> โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์
-        </div>
+
     </div>
 </div>
 
 <div class="container pb-5">
     <div class="row g-4 g-lg-5">
         <!-- Main News Column -->
-        <div class="col-lg-8">
+        <div class="col-lg-8 news-main-column">
             <article class="news-article-card wow fadeInUp" data-wow-delay="0.15s">
                 
-                <!-- Category Badge -->
+                <?php if (!empty($news->news_pinned)): ?>
+                    <span class="badge rounded-pill mb-2" style="background:#ffe1ed;color:#a21950"><i class="bi bi-pin-angle-fill"></i> ประกาศสำคัญ</span>
+                <?php endif; ?>
                 <div>
                     <span class="news-cat-pill">
                         <i class="bi bi-tag-fill"></i> <?= esc($news->news_category ?? 'ข่าวประชาสัมพันธ์') ?>
@@ -745,8 +785,11 @@
 
                 <!-- Main Article Headline (H1) -->
                 <h1 class="news-article-title" id="articleHeadline">
-                    <?= esc($news->news_topic) ?>
+                    <?= esc($news->news_short_title ?: $news->news_topic) ?>
                 </h1>
+                <?php if (!empty($news->news_short_title)): ?>
+                    <p><?= esc($news->news_topic) ?></p>
+                <?php endif; ?>
 
                 <!-- Meta Details Bar -->
                 <div class="news-meta-bar">
@@ -766,7 +809,7 @@
 
                 <!-- Reading & Share Toolbar -->
                 <div class="news-toolbar">
-                    <!-- Font Size Adjuster -->
+                    <button type="button" class="btn btn-outline-primary rounded-pill" onclick="window.print()"><i class="bi bi-printer"></i> พิมพ์</button>
                     <div class="news-font-adjuster">
                         <span><i class="bi bi-type me-1"></i> ขนาดตัวอักษร:</span>
                         <div class="font-btn-group">
@@ -795,7 +838,30 @@
                     </div>
                 </div>
 
-                <!-- Featured Image -->
+                <div class="news-reading-layout">
+                <?php if (!empty($news->news_summary)): ?>
+                    <section class="news-brief">
+                        <h2>สรุปข้อมูลสำคัญ</h2>
+                        <?php foreach (preg_split('/\R/u', $news->news_summary, -1, PREG_SPLIT_NO_EMPTY) as $line): ?>
+                            <p><?= esc($line) ?></p>
+                        <?php endforeach; ?>
+                    </section>
+                <?php endif; ?>
+                <?php if (!empty($news->news_documents)): ?>
+                    <div class="news-files">
+                        <?php foreach (preg_split('/\R/u', $news->news_documents) as $line):
+                            $parts = array_map('trim', explode('|', $line, 2));
+                            $url = $parts[1] ?? $parts[0];
+                            if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $url)) continue;
+                        ?>
+                            <a href="<?= esc($url) ?>" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>
+                                <?= esc(isset($parts[1]) && $parts[0] ? $parts[0] : 'เปิดเอกสาร PDF') ?>
+                                <i class="bi bi-box-arrow-up-right ms-1"></i>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
                 <?php if (!empty($news->news_img)): ?>
                     <div class="news-feature-img-wrapper">
                         <img class="news-feature-img" 
@@ -908,6 +974,8 @@
                     </div>
                 </div>
 
+                </div>
+
                 <!-- Facebook Post Reference Card (if available) -->
                 <?php 
                     $fbUrl = '';
@@ -998,7 +1066,7 @@
         </div>
 
         <!-- Sidebar Column -->
-        <div class="col-lg-4">
+        <div class="col-lg-4 news-side-column">
             <div class="sidebar-sticky-wrap">
                 <!-- Search Widget -->
                 <div class="sidebar-widget wow fadeInUp" data-wow-delay="0.25s">
@@ -1119,3 +1187,38 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+
+<script>
+(() => {
+    const article = document.querySelector('.news-article-card');
+    const layout = article.querySelector('.news-reading-layout');
+    const cover = layout.querySelector('.news-feature-img');
+    function arrangePoster() {
+        if (cover.naturalHeight <= cover.naturalWidth) return;
+        const poster = document.createElement('a');
+        poster.className = 'news-feature-img-wrapper';
+        poster.href = cover.currentSrc || cover.src;
+        poster.dataset.lightbox = 'article-cover';
+        poster.setAttribute('aria-label', 'ขยายภาพปก');
+        cover.parentElement.remove();
+        poster.append(cover);
+        const copy = document.createElement('div');
+        copy.append(...layout.children);
+        layout.append(poster, copy);
+        layout.classList.add('is-portrait');
+    }
+    if (cover?.complete) arrangePoster();
+    else cover?.addEventListener('load', arrangePoster, { once: true });
+    const bar = document.querySelector('.news-reading-progress');
+    function updateProgress() {
+        const rect = article.getBoundingClientRect();
+        const distance = Math.max(1, rect.height - innerHeight);
+        const fraction = rect.bottom <= innerHeight ? 1 : Math.max(0, -rect.top / distance);
+        bar.style.transform = 'scaleX(' + Math.min(1, fraction) + ')';
+    }
+    addEventListener('scroll', updateProgress, { passive: true });
+    addEventListener('resize', updateProgress);
+    if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(article);
+    updateProgress();
+})();
+</script>

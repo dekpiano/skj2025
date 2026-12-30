@@ -153,8 +153,19 @@
                                     <option value="ข่าวประชาสัมพันธ์">ข่าวประชาสัมพันธ์</option>
                                     <option value="ข่าวกิจกรรม">ข่าวกิจกรรม</option>
                                     <option value="ข่าวรางวัล">ข่าวรางวัล</option>
+                                    <option value="รับสมัครนักเรียน">รับสมัครนักเรียน</option>
+                                    <option value="ประกาศ">ประกาศ</option>
                                 </select>
                                 <label for="news_category">ประเภทข่าว</label>
+                            </div>
+                            <div class="mb-3">
+                                <label><input type="checkbox" name="news_pinned" id="news_pinned" value="1"> ปักหมุดประกาศสำคัญ</label>
+                                <label class="form-label mt-2" for="news_short_title">ชื่อสั้นสำหรับการ์ดข่าว</label>
+                                <input class="form-control" name="news_short_title" id="news_short_title" maxlength="120">
+                                <label class="form-label mt-2" for="news_summary">สรุปข้อมูลสำคัญ (บรรทัดละข้อ)</label>
+                                <textarea class="form-control" rows="3" name="news_summary" id="news_summary" placeholder="วันสอบ: 28 มีนาคม 2569"></textarea>
+                                <label class="form-label mt-2" for="news_documents">เอกสาร PDF (ชื่อ | URL บรรทัดละไฟล์)</label>
+                                <textarea class="form-control" name="news_documents" id="news_documents" placeholder="รายชื่อ ม.1 | https://example.org/list.pdf"></textarea>
                             </div>
 
                             <div class="form-floating form-floating-outline mb-4">
@@ -313,6 +324,8 @@
                                                     <option value="ข่าวประชาสัมพันธ์">ข่าวประชาสัมพันธ์</option>
                                                     <option value="ข่าวกิจกรรม">ข่าวกิจกรรม</option>
                                                     <option value="ข่าวรางวัล">ข่าวรางวัล</option>
+                                    <option value="รับสมัครนักเรียน">รับสมัครนักเรียน</option>
+                                    <option value="ประกาศ">ประกาศ</option>
                                                 </select>
                                                 <label style="color: #475569;">ประเภทหมวดหมู่ข่าว</label>
                                             </div>
@@ -618,6 +631,10 @@
                     $('#news_id').val(news.news_id);
                     $('#news_topic').val(news.news_topic);
                     $('#news_category').val(news.news_category);
+                    $('#news_pinned').prop('checked', Number(news.news_pinned) === 1);
+                    for (const key of ['news_short_title', 'news_summary', 'news_documents']) {
+                        $('#' + key).val(news[key] || '');
+                    }
                     $('#news_date').val(news.news_date.replace(' ', 'T').slice(0, 16));
                     $('#original_news_img').val(news.news_img);
                     quill.root.innerHTML = news.news_content;

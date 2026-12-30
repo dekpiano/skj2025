@@ -55,28 +55,7 @@ class ConNews extends BaseController
         $page_data['description'] = "ข่าวและกิจกรรมภายในโรงเรียน";
         $page_data['banner'] = '';
 
-        $request = service('request');
-        $searchData = $request->getGet();
-
-        $search = "";
-        if(isset($searchData) && isset($searchData['search'])){
-        $search = $searchData['search'];
-        }
-
-        if($search == ''){
-            $paginateData = $this->NewsModel->orderBy('news_date', 'DESC')->paginate(20);
-          }else{
-            $paginateData = $this->NewsModel->select('*')
-                ->orLike('news_topic', $search)
-                ->orLike('news_category', $search)
-                ->orLike('news_date', $search)
-                ->orderBy('news_date', 'DESC')
-                ->paginate(20);
-          }
-
-        $page_data['NewsAll' ] = $paginateData;
-        $page_data['pager' ] = $this->NewsModel->pager;
-        $page_data['search' ] = $search;
+        $page_data['search'] = trim((string) $this->request->getGet('search'));
       
         $data = array_merge($this->data, $page_data);
 
@@ -96,23 +75,32 @@ class ConNews extends BaseController
         $offset = ($page - 1) * $perPage;
 
         // Query ข้อมูล
-        $builder = $this->NewsModel->orderBy('news_date', 'DESC');
+        $builder = $this->NewsModel->orderBy('news_pinned', 'DESC')
+            ->orderBy('news_date', 'DESC')->orderBy('news_id', 'DESC');
+        $category = trim((string) $this->request->getGet('category'));
+        if ($category !== '') {
+            $builder->where('news_category', $category);
+        }
         if ($search !== '') {
             $builder->groupStart()
                 ->like('news_topic', $search)
+                ->orLike('news_short_title', $search)
+                ->orLike('news_summary', $search)
                 ->orLike('news_category', $search)
                 ->orLike('news_content', $search)
                 ->groupEnd();
         }
 
         // นับจำนวนทั้งหมดตามเงื่อนไขค้นหา
-        $countBuilder = clone $builder;
-        $totalItems = $countBuilder->countAllResults(false);
+        $totalItems = $builder->countAllResults(false);
 
         $items = $builder->limit($perPage, $offset)->get()->getResultArray();
         
         $dateThai = new \App\Libraries\Datethai();
         foreach ($items as &$item) {
+            $plain = html_entity_decode(strip_tags(str_ireplace(['</p>', '<br>', '<br/>', '<br />'], ' ', $item['news_content'] ?? '')), ENT_QUOTES, 'UTF-8');
+            $plain = trim(preg_replace('/\s+/u', ' ', $plain));
+            $item['news_excerpt'] = mb_strimwidth($plain, 0, 240, '…');
             $item['news_img_url'] = news_image_url($item['news_img'] ?? '', 'cover');
             $item['detail_url']   = base_url('News/Detail/' . $item['news_id']);
             $item['formatted_date'] = !empty($item['news_date']) ? $dateThai->thai_date_fullmonth(strtotime($item['news_date'])) : '';
